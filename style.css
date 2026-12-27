@@ -52,7 +52,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--purple); outlin
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--light); }
 .hero-text { align-self: center; padding: 64px 64px 64px max(var(--gutter), calc((200% - 1200px) / 2)); }
 .hero-text h1 { margin-bottom: 28px; }
-.hero-text h1 small { display: block; margin-bottom: 12px; font-size: 0.5em; line-height: 1.1; letter-spacing: -0.01em; }
 .hero-text p { max-width: 56ch; }
 .hero-text .button { margin-top: 12px; }
 .hero-photo { position: relative; min-height: 640px; }
@@ -71,6 +70,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--purple); outlin
 .letter { padding: 88px 0; background: var(--light); }
 .letter h2 { position: sticky; top: 128px; }
 .letter-body, .prose { max-width: 66ch; }
+.letter-body .note { font-weight: 600; color: var(--purple); }
 
 /* Inner pages */
 .page-title { padding-top: 72px; padding-bottom: 48px; }
@@ -119,18 +119,20 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--purple); outlin
 .voter li { margin: 4px 0; }
 .voter li::marker { color: var(--orange); }
 .voter p.tight { margin-bottom: 6px; }
+p.past:last-child { margin: -16px 0 40px; padding: 16px 24px; border-radius: 6px; background: var(--teal); color: var(--purple); font-weight: 600; }
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--line); color: var(--purple); font-size: 17px; }
-.footer-inner { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; align-items: center; padding: 48px var(--edge) 56px; }
+.footer-inner {
+  display: grid; grid-template-columns: 1fr auto auto; gap: 40px 88px; align-items: center;
+  padding: 48px var(--edge) 56px;
+}
 .footer-inner > a img { width: 270px; }
-.contact { text-align: center; line-height: 1.9; }
-.contact a { text-decoration: none; }
-.contact a:hover { text-decoration: underline; }
-.social { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
-.social a { padding: 10px; }
-.social svg { display: block; width: 24px; height: 24px; }
-.paid-for { text-align: right; }
+.footer-text { display: grid; justify-items: start; line-height: 1.5; row-gap: 6px; }
+.footer-text a { text-decoration: none; }
+.footer-text a:hover { text-decoration: underline; }
+.instagram { display: flex; align-items: center; gap: 9px; }
+.instagram svg { width: 20px; height: 20px; }
 
 @media (max-width: 1000px) {
   .split, .bio, .experience-inner, .voter-layout { grid-template-columns: minmax(0, 1fr); }
@@ -139,8 +141,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--purple); outlin
   .experience img { max-width: 420px; }
   .hero-text { padding-right: 40px; }
   .groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .footer-inner { grid-template-columns: minmax(0, 1fr); justify-items: center; }
-  .paid-for { text-align: center; }
+  .footer-inner { gap: 40px 48px; }
+  .footer-inner > a img { width: 200px; }
 }
 
 @media (max-width: 900px) {
@@ -175,5 +177,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--purple); outlin
   .groups img { width: 116px; height: 116px; }
   .people strong { font-size: 20px; }
   .quick-links { padding: 24px; }
+  .footer-inner { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .footer-inner > a img { width: 230px; }
+  .footer-text a { padding: 6px 0; }
   .chip-in { padding: 48px 0; }
 }
